@@ -25,6 +25,9 @@ func main() {
 	fileAllowList := flag.String("allow", "ps1,vbs,txt,cmd,bat,pfx,pem,cer,certs,expect,sql,xml,ps1xml,config,ini,ksh,sh,rsh,py,keystore,reg,yml,yaml,token,script,sqlite,plist,au3,cfg", "A comma-separated list of file extensions (no dot) to allow. Use 'all' to allow all file types")
 	numThreads := flag.Int("threads", 1, "Number of threads (goroutines) for concurrent downloading")
 	validate := flag.Bool("validate", false, "Validate HTTPS certificates")
+	username := flag.String("username", "", "Username for NTLM authentication (leave empty for anonymous access)")
+	password := flag.String("password", "", "Password for NTLM authentication")
+	domain := flag.String("domain", "", "Domain for NTLM authentication")
 	datalibPath := flag.String("datalib", "", "Path to a DataLib directory listing download (for cases where the listing cannot be retrieved with this tool)")
 	signaturesPath := flag.String("signatures", "", "Path to a directory containing .tar signatures (for cases where you want to reprocess a server without having to re-download signatures)")
 	downloadNoExt := flag.Bool("downloadnoext", false, "Download files without a file extension")
@@ -41,7 +44,7 @@ func main() {
 
 	allowExtensions := strings.Split(*fileAllowList, ",")
 
-	customHTTPClient = createCustomHTTPClient(*userAgent, !*validate, *httpTimeout)
+	customHTTPClient = createCustomHTTPClient(*userAgent, !*validate, *httpTimeout, *username, *password, *domain)
 
 	urlBase = fmt.Sprintf("%s://%s:%s", *protocol, *server, *port)
 
