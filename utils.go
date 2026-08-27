@@ -117,10 +117,10 @@ func extractURLs(fileDirectoryURL string) ([]string, []string) {
 	var dirURLs []string
 
 	// Regular expression pattern to match URLs
-	urlPattern := `\d+ <a href="(http://[^"]+)">`
+	urlPattern := `\d+ <a href="(https?://[^"]+)">`
 
 	// Regular expression pattern to match directory URLs
-	dirPattern := `&lt;dir&gt <a href="(http://[^"]+)">`
+	dirPattern := `&lt;dir&gt <a href="(https?://[^"]+)">`
 
 	// Find all URLs
 	urls := regexp.MustCompile(urlPattern).FindAllStringSubmatch(html, -1)
